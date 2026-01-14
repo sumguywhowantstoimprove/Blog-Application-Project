@@ -1,0 +1,40 @@
+<%- include("partials/header.ejs") %>
+
+<div class="container">
+<header class="topbar">
+<div>
+    <h1 class="logo">My Blog</h1>
+    <p class="subtitle">Thoughts, ideas, and notes</p>
+</div>
+<a href="/new" class="btn primary">New Post</a>
+</header>
+
+
+<main class="feed">
+<% if(posts.length === 0) { %> 
+    <div class="empty-card">
+    <p class="empty">No posts yet. Create your first post ✨</p>
+    <a href="/new" class="btn new">Create your first post</a>
+    </div>
+<% } %>
+
+
+    <%posts.forEach(function (post, index) { %>
+        <article class="post-card">
+        <h2><%= post.title %></h2>
+        <p class="author"><strong><%= post.author %></strong></p>
+        <p><%= post.content.length > 220 ? post.content.slice(0,220) + "..." : post.content %></p>
+
+        <div class="actions">
+        <a class="link" href="/edit/<%= index %>">Edit</a>
+        <a class="link" href="/view/<%= index %>">View</a>
+        <form action="/delete/<%= index %>" method="post">
+            <button class="btn danger" type="submit">Delete</button>
+        </form>
+        </div>
+        </article>
+   <% }); %>
+   </main> 
+</div>
+
+<%- include("partials/footer.ejs") %>
